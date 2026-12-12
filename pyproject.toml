@@ -5,7 +5,14 @@ description = "API REST para geração e gerenciamento de cobranças PIX, desenv
 readme = "README.md"
 
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.168.0",
+]
 
 [project.scripts]
 pixflow = "pixflow:main"
+
+[dependency-groups]
+dev = [
+    "uvicorn[standard]>=0.56.0",
+]
