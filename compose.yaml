@@ -2,6 +2,7 @@ services:
   api:
     build: .
     container_name: pixflow-api
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     restart: unless-stopped
     env_file:
       - .env
