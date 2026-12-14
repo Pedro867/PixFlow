@@ -16,6 +16,7 @@ if config.config_file_name is not None:
 # Metadados dos modelos SQLAlchemy
 target_metadata = Base.metadata
 
+
 def run_migrations_offline() -> None:
     context.configure(
         url=settings.DATABASE_URL,
