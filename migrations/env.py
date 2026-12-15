@@ -5,6 +5,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
 from app.core.config import settings
+from app.infrastructure.database import models  # noqa: F401  (registra os modelos no metadata)
 from app.infrastructure.database.base import Base
 
 # Configuração do Alembic
