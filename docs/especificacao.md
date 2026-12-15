@@ -61,6 +61,28 @@ As transações poderão assumir os seguintes estados:
 | CANCELLED | Cobrança cancelada |
 | REFUNDED | Pagamento devolvido |
 
+### Expiração de cobranças
+
+Cada cobrança nasce com `expires_at`, calculado pelo servidor a partir de `expires_in_minutes` (padrão de 30 minutos, de 1 a 1440).
+
+**Expiração sob demanda (implementada).** Ao consultar uma cobrança `PENDING` cujo `expires_at` já passou, o serviço muda o status para `EXPIRED` e grava a alteração no banco. Cobranças em outros estados (`PAID`, `CANCELLED`, `REFUNDED`) não são alteradas.
+
+**Limitação.** Uma cobrança vencida que ninguém consulta continua `PENDING` no banco. Consultas em lote por status podem, por isso, devolver cobranças vencidas como pendentes.
+
+**Decisão: a regra fica na aplicação.** Não usaremos procedures, triggers ou jobs no banco para expirar cobranças, para que a regra de negócio exista em um único lugar, versionada junto do código.
+
+**Expiração em lote (não implementada).** Se for necessária, será código da aplicação:
+
+- Um serviço `expire_overdue_payments()` aplica a regra: cobranças `PENDING` com `expires_at` vencido passam a `EXPIRED`.
+- O repositório executa um único `UPDATE ... WHERE status = 'PENDING' AND expires_at <= now()`.
+- Pode ser executada mais de uma vez ou por mais de uma instância sem efeito colateral.
+- Quem dispara é decidido quando houver necessidade: no início da listagem de pagamentos, em uma tarefa agendada ou em um comando separado.
+
+**Pontos de atenção para as próximas fases:**
+
+- A listagem de pagamentos deve chamar a expiração em lote antes de consultar, ou filtrar também por `expires_at`.
+- O `simulate-payment` deve verificar o prazo antes de marcar a cobrança como `PAID`, com a mesma regra do serviço. Do contrário, uma cobrança vencida que ninguém consultou poderia ser paga.
+
 ## Identificação das aplicações consumidoras
 
 O gateway poderá ser consumido por diferentes aplicações próprias.
