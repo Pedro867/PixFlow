@@ -2,9 +2,10 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, computed_field
 
 from app.domain.enums.payment_status import PaymentStatus
+from app.domain.pix import qr_code_base64
 
 
 class PaymentCreate(BaseModel):
@@ -34,6 +35,13 @@ class PaymentResponse(BaseModel):
     amount: Decimal | None
     description: str | None
     status: PaymentStatus
+    pix_copy_paste: str
     expires_at: datetime
     created_at: datetime
     updated_at: datetime
+
+    @computed_field
+    @property
+    def qr_code_base64(self) -> str:
+        """Imagem PNG do QR Code em base64, pronta para `data:image/png;base64,...`."""
+        return qr_code_base64(self.pix_copy_paste)

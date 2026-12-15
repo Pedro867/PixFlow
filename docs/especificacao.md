@@ -83,6 +83,20 @@ Cada cobrança nasce com `expires_at`, calculado pelo servidor a partir de `expi
 - A listagem de pagamentos deve chamar a expiração em lote antes de consultar, ou filtrar também por `expires_at`.
 - O `simulate-payment` deve verificar o prazo antes de marcar a cobrança como `PAID`, com a mesma regra do serviço. Do contrário, uma cobrança vencida que ninguém consultou poderia ser paga.
 
+### Pix Copia e Cola e QR Code
+
+Ao criar uma cobrança, a API gera e devolve as duas formas de pagamento:
+
+| Campo | Conteúdo |
+|---|---|
+| `pix_copy_paste` | Código Pix Copia e Cola (BR Code estático, padrão do Banco Central, com CRC16) |
+| `qr_code_base64` | Imagem PNG do QR Code em base64, pronta para `data:image/png;base64,...` |
+
+- O código identifica a cobrança pelo `txid` (primeiros 25 caracteres do id, sem hifens) e inclui o valor apenas quando `amount` foi informado. Sem valor, o pagador o digita no app do banco.
+- O recebedor (chave, nome e cidade) vem das variáveis `PIX_KEY`, `PIX_MERCHANT_NAME` e `PIX_MERCHANT_CITY`.
+- Somente `pix_copy_paste` é gravado no banco, para que o código de uma cobrança não mude se a configuração mudar. O QR Code é gerado a partir dele a cada resposta.
+- O código é estático: pagá-lo não confirma a cobrança sozinho. A confirmação no MVP é feita pelo `simulate-payment`.
+
 ## Identificação das aplicações consumidoras
 
 O gateway poderá ser consumido por diferentes aplicações próprias.

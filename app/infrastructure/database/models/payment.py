@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, DateTime, Enum, Numeric, String, func
+from sqlalchemy import CheckConstraint, DateTime, Enum, Numeric, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.domain.enums.payment_status import PaymentStatus
@@ -25,6 +25,9 @@ class Payment(Base):
     # Nulo em cobranças sem valor predefinido (o pagador informa o valor).
     amount: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
     description: Mapped[str | None] = mapped_column(String(255))
+
+    # Pix Copia e Cola gerado na criação; o QR Code é derivado deste texto.
+    pix_copy_paste: Mapped[str] = mapped_column(Text)
 
     status: Mapped[PaymentStatus] = mapped_column(
         Enum(PaymentStatus, native_enum=False, length=20),

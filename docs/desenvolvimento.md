@@ -30,6 +30,20 @@ O container da API roda com o usuário `1000:1000`, para que os arquivos gerados
 
 A API estará disponível em `http://localhost:8080`, com a documentação interativa em `http://localhost:8080/docs` e a verificação de saúde em `http://localhost:8080/health`.
 
+## Variáveis de ambiente
+
+Definidas no `.env` (modelo em `.env.example`):
+
+| Variável | Descrição |
+|---|---|
+| `DATABASE_URL` | Conexão com o PostgreSQL (`db` é o host dentro do Docker) |
+| `ENVIRONMENT` | `development` ativa o log das queries |
+| `PIX_KEY` | Chave Pix do recebedor, usada no Pix Copia e Cola e no QR Code |
+| `PIX_MERCHANT_NAME` | Nome do recebedor (até 25 caracteres, sem acentos) |
+| `PIX_MERCHANT_CITY` | Cidade do recebedor (até 15 caracteres, sem acentos) |
+
+Os valores de exemplo do `.env.example` servem só para desenvolvimento: o código gerado com eles não leva a uma conta real.
+
 ## Migrations
 
 As migrations não são aplicadas automaticamente ao subir os containers. Execute `alembic upgrade head` sempre que houver uma nova.
