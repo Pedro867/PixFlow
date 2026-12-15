@@ -36,7 +36,7 @@ Python, FastAPI, Pydantic, SQLAlchemy, Alembic e PostgreSQL, com Docker para o a
 - SQLAlchemy e Alembic.
 - Organização da arquitetura.
 
-### Fase 2 — Cobranças
+### Fase 2 — Cobranças ✅ concluída
 - Modelagem das transações.
 - Geração de QR Code estático.
 - Geração do PIX Copia e Cola.
@@ -55,7 +55,6 @@ Python, FastAPI, Pydantic, SQLAlchemy, Alembic e PostgreSQL, com Docker para o a
 - Implementação de webhooks.
 - Consulta de status.
 - Registro de eventos.
-- Testes de integração.
 
 ### Fase 5 — Qualidade
 - Testes unitários.
