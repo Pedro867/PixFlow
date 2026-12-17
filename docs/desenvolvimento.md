@@ -38,6 +38,10 @@ Definidas no `.env` (modelo em `.env.example`):
 |---|---|
 | `DATABASE_URL` | Conexão com o PostgreSQL (`db` é o host dentro do Docker). Aceita `postgresql://`, como as strings de Neon e Render |
 | `ENVIRONMENT` | `development` ativa o log das queries |
+| `RATE_LIMIT_CREATE` | Criações por IP (padrão `10/minute`) |
+| `RATE_LIMIT_READ` | Consultas por IP (padrão `60/minute`) |
+| `RATE_LIMIT_CREATE_GLOBAL` | Teto de criações somando todos os IPs (padrão `300/hour`) |
+| `CLIENT_IP_HEADER` | Cabeçalho com o IP do visitante, preenchido por um proxy confiável. Vazio por padrão |
 | `PIX_KEY` | Chave Pix do recebedor, usada no Pix Copia e Cola e no QR Code |
 | `PIX_MERCHANT_NAME` | Nome do recebedor (até 25 caracteres, sem acentos) |
 | `PIX_MERCHANT_CITY` | Cidade do recebedor (até 15 caracteres, sem acentos) |
@@ -65,6 +69,8 @@ Revise o arquivo gerado em `migrations/versions/` antes de aplicá-lo.
 | Parar os containers | `docker compose down` |
 | Parar e **apagar os dados do banco** | `docker compose down -v` |
 
+Os limites de requisição valem também no desenvolvimento: se `10/minute` atrapalhar seus testes, aumente `RATE_LIMIT_CREATE` no `.env`.
+
 Alterações em `app/` recarregam a API automaticamente. Após mudar dependências (`pyproject.toml` ou `uv.lock`), reconstrua com `docker compose up -d --build`.
 
 ## Produção
@@ -74,5 +80,5 @@ A API publicada roda no [Render](https://render.com) (plano gratuito) a partir d
 - **Variáveis:** as mesmas da tabela acima, definidas no painel do Render, com `ENVIRONMENT=production` (que desliga o log das queries). O `DATABASE_URL` é a string de conexão do Neon.
 - **Comando:** o padrão do `Dockerfile` aplica `alembic upgrade head` e sobe o uvicorn na porta de `$PORT`. No desenvolvimento, o `compose.yaml` troca esse comando por `uvicorn --reload`, e as migrations continuam manuais.
 - **Plano gratuito:** a API dorme após 15 minutos sem requisições, e a primeira chamada seguinte leva cerca de 1 minuto.
-- **Sem autenticação:** qualquer pessoa com a URL cria cobranças. Evite divulgá-la.
+- **API pública com limite de requisições:** não há autenticação, mas as rotas de cobrança têm limite por IP e um teto global de criações (ver [Limite de requisições](especificacao.md#limite-de-requisições)). Sem `CLIENT_IP_HEADER`, todos os visitantes compartilham o limite por IP do proxy do Render, e só o teto global os protege individualmente. Configure o cabeçalho apenas se o proxy o sobrescrever; `X-Forwarded-For` não serve, pois o cliente consegue forjá-lo.
 - **Chave Pix real:** quem pagar o código gerado transfere o dinheiro para ela, mas o PixFlow não é avisado e a cobrança continua `PENDING`.

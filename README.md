@@ -20,7 +20,7 @@ A API fica em `http://localhost:8080` e a documentação interativa em `http://l
 
 ## Documentação
 
-- [Especificação](docs/especificacao.md): funcionalidades, estados da transação, endpoints, banco de dados e arquitetura.
+- [Especificação](docs/especificacao.md): funcionalidades, estados da transação, limite de requisições, endpoints, banco de dados e arquitetura.
 - [Desenvolvimento](docs/desenvolvimento.md): ambiente local, migrations, comandos úteis e produção.
 
 ## Stack

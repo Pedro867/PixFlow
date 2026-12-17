@@ -97,6 +97,22 @@ Ao criar uma cobrança, a API gera e devolve as duas formas de pagamento:
 - Somente `pix_copy_paste` é gravado no banco, para que o código de uma cobrança não mude se a configuração mudar. O QR Code é gerado a partir dele a cada resposta.
 - O código é estático: pagá-lo não confirma a cobrança sozinho. A confirmação no MVP é feita pelo `simulate-payment`.
 
+### Limite de requisições
+
+A API é pública e não exige autenticação, então o limite de requisições protege o banco e a API contra abuso. Ao exceder, a resposta é `429` com o cabeçalho `Retry-After` (em segundos).
+
+| Rota | Limite padrão | Chave |
+|---|---|---|
+| `POST /api/v1/payments` | 10 por minuto | IP |
+| `POST /api/v1/payments` | 300 por hora | Global, somando todos os IPs |
+| `GET /api/v1/payments/{id}` | 60 por minuto | IP |
+| `GET /health` | Sem limite | — |
+
+- **Limite global:** é a proteção que não depende do IP. Mesmo que alguém falsifique o IP para escapar do limite individual, o total de cobranças criadas por hora continua limitado. O custo é que um abuso consegue esgotar o teto e impedir criações legítimas até a janela passar.
+- **Identificação do IP:** por padrão vale o endereço da conexão. Atrás de um proxy é preciso indicar em `CLIENT_IP_HEADER` o cabeçalho que ele preenche. `X-Forwarded-For` é ignorado por ser forjável.
+- **Contadores em memória:** valem para uma única instância da API e zeram quando ela reinicia. Com mais de uma instância seria preciso um armazenamento compartilhado, como o Redis (previsto nos estudos futuros).
+- **Não substitui proteção de borda:** o limite na aplicação segura abuso, mas não um ataque de volume (DDoS), que precisa ser contido antes de chegar à API.
+
 ## Identificação das aplicações consumidoras
 
 O gateway poderá ser consumido por diferentes aplicações próprias.
