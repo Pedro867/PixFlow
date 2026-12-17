@@ -22,6 +22,7 @@ A API fica em `http://localhost:8080` e a documentação interativa em `http://l
 
 - [Especificação](docs/especificacao.md): funcionalidades, estados da transação, endpoints, banco de dados e arquitetura.
 - [Desenvolvimento](docs/desenvolvimento.md): ambiente local, migrations e comandos úteis.
+- [Deploy gratuito](docs/deploy.md): publicação no Render com banco no Neon.
 
 ## Stack
 

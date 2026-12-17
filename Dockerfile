@@ -18,4 +18,6 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+# Produção: aplica as migrations e sobe a API na porta definida pela plataforma ($PORT).
+# Em desenvolvimento o compose.yaml substitui este comando.
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
