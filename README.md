@@ -6,6 +6,16 @@ O projeto tem como objetivo disponibilizar um serviço centralizado de pagamento
 
 O MVP usa um provedor de pagamento simulado, sem movimentação financeira real.
 
+## Demonstração online
+
+- API: https://pixflow-kdhw.onrender.com
+- Documentação interativa (Swagger): https://pixflow-kdhw.onrender.com/docs
+
+A demonstração roda no plano gratuito do Render:
+- Ela dorme após 15 minutos sem uso, e a primeira chamada seguinte leva cerca de 1 minuto.
+- As rotas de cobrança têm limite de requisições (resposta `429` ao exceder).
+- É um projeto de estudo, e não deve ser usado para pagamentos reais. Pagar o código gerado não confirma a cobrança.
+
 ## Como executar
 
 Requer Docker com o plugin Docker Compose.
