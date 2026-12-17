@@ -173,9 +173,11 @@ pixflow/
 │   ├── domain/
 │   │   ├── entities/
 │   │   ├── enums/
-│   │   └── interfaces/
+│   │   ├── interfaces/
+│   │   └── pix.py
 │   ├── infrastructure/
 │   │   ├── database/
+│   │   │   └── models/
 │   │   └── payment_providers/
 │   ├── repositories/
 │   ├── schemas/
@@ -186,11 +188,14 @@ pixflow/
 ├── tests/
 │   ├── integration/
 │   └── unit/
+├── .dockerignore
 ├── .env.example
 ├── .gitignore
 ├── Dockerfile
+├── alembic.ini
 ├── compose.yaml
 ├── pyproject.toml
+├── render.yaml
 ├── uv.lock
 └── README.md
 ```

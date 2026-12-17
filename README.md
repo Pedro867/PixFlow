@@ -21,12 +21,11 @@ A API fica em `http://localhost:8080` e a documentação interativa em `http://l
 ## Documentação
 
 - [Especificação](docs/especificacao.md): funcionalidades, estados da transação, endpoints, banco de dados e arquitetura.
-- [Desenvolvimento](docs/desenvolvimento.md): ambiente local, migrations e comandos úteis.
-- [Deploy gratuito](docs/deploy.md): publicação no Render com banco no Neon.
+- [Desenvolvimento](docs/desenvolvimento.md): ambiente local, migrations, comandos úteis e produção.
 
 ## Stack
 
-Python, FastAPI, Pydantic, SQLAlchemy, Alembic e PostgreSQL, com Docker para o ambiente, uv para dependências, Pytest e HTTPX para testes e Ruff para lint e formatação.
+Python, FastAPI, Pydantic, SQLAlchemy, Alembic e PostgreSQL, com Docker para o ambiente, uv para dependências, Pytest e HTTPX para testes e Ruff para lint e formatação. Hospedagem gratuita no Render (API) e Neon (PostgreSQL).
 
 ## Roadmap
 

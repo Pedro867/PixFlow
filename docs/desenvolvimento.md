@@ -36,7 +36,7 @@ Definidas no `.env` (modelo em `.env.example`):
 
 | Variável | Descrição |
 |---|---|
-| `DATABASE_URL` | Conexão com o PostgreSQL (`db` é o host dentro do Docker) |
+| `DATABASE_URL` | Conexão com o PostgreSQL (`db` é o host dentro do Docker). Aceita `postgresql://`, como as strings de Neon e Render |
 | `ENVIRONMENT` | `development` ativa o log das queries |
 | `PIX_KEY` | Chave Pix do recebedor, usada no Pix Copia e Cola e no QR Code |
 | `PIX_MERCHANT_NAME` | Nome do recebedor (até 25 caracteres, sem acentos) |
@@ -66,3 +66,13 @@ Revise o arquivo gerado em `migrations/versions/` antes de aplicá-lo.
 | Parar e **apagar os dados do banco** | `docker compose down -v` |
 
 Alterações em `app/` recarregam a API automaticamente. Após mudar dependências (`pyproject.toml` ou `uv.lock`), reconstrua com `docker compose up -d --build`.
+
+## Produção
+
+A API publicada roda no [Render](https://render.com) (plano gratuito) a partir do `Dockerfile`, com o PostgreSQL no [Neon](https://neon.com). O serviço está descrito em [render.yaml](../render.yaml).
+
+- **Variáveis:** as mesmas da tabela acima, definidas no painel do Render, com `ENVIRONMENT=production` (que desliga o log das queries). O `DATABASE_URL` é a string de conexão do Neon.
+- **Comando:** o padrão do `Dockerfile` aplica `alembic upgrade head` e sobe o uvicorn na porta de `$PORT`. No desenvolvimento, o `compose.yaml` troca esse comando por `uvicorn --reload`, e as migrations continuam manuais.
+- **Plano gratuito:** a API dorme após 15 minutos sem requisições, e a primeira chamada seguinte leva cerca de 1 minuto.
+- **Sem autenticação:** qualquer pessoa com a URL cria cobranças. Evite divulgá-la.
+- **Chave Pix real:** quem pagar o código gerado transfere o dinheiro para ela, mas o PixFlow não é avisado e a cobrança continua `PENDING`.
